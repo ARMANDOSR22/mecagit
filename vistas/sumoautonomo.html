@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torno de Zumo - Robots de Combate</title>
+
+  <!-- Fuente futurista y Font Awesome para íconos -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at center, #0a0f1a 0%, #000 100%);
+      color: #00eaff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image:
+        linear-gradient(transparent 98%, rgba(0,255,255,0.1) 99%),
+        linear-gradient(90deg, transparent 98%, rgba(0,255,255,0.1) 99%);
+      background-size: 50px 50px;
+      animation: gridmove 10s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes gridmove {
+      from { background-position: 0 0, 0 0; }
+      to { background-position: 50px 50px, 50px 50px; }
+    }
+
+    h1 {
+      font-size: 2.5em;
+      text-align: center;
+      color: #00eaff;
+      text-shadow: 0 0 15px #00eaff, 0 0 25px #0088cc;
+      z-index: 1;
+      letter-spacing: 4px;
+      margin-bottom: 40px;
+    }
+
+    .contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      z-index: 1;
+      width: 95%;
+      max-width: 1200px;
+    }
+
+    .cuadro {
+      width: 90%;
+      height: 60vh; /* Más alto */
+      background: rgba(10, 20, 30, 0.8);
+      border: 3px solid #00eaff;
+      border-radius: 16px;
+      box-shadow: 0 0 25px #00eaff, inset 0 0 40px rgba(0,255,255,0.3);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.5em;
+      text-align: center;
+      position: relative;
+    }
+
+    .cuadro::before {
+      content: "";
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      border: 1px solid rgba(0,255,255,0.25);
+      top: 15%;
+      left: 15%;
+      border-radius: 12px;
+      animation: pulse 3s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { opacity: 0.3; transform: scale(1); }
+      to { opacity: 0.9; transform: scale(1.03); }
+    }
+
+    .botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 26px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #fff;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    .facebook {
+      background: linear-gradient(90deg, #1877f2, #00a2ff);
+    }
+    .facebook:hover {
+      box-shadow: 0 0 25px #1877f2;
+      transform: scale(1.05);
+    }
+
+    .instagram {
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    }
+    .instagram:hover {
+      box-shadow: 0 0 25px #dd2a7b;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 1.7em; }
+      .cuadro { width: 95%; height: 55vh; font-size: 1.1em; }
+      button { width: 160px; font-size: 0.9em; }
+    }
+  </style>
+</head>
+<body>
+  <h1>SUMO AUTÓNOMO </h1>
+
+  <div class="contenedor">
+    <div class="cuadro">
+      <p>Pantalla de control del robot Zumo Alpha</p>
+    </div>
+
+    <div class="botones">
+      <button class="facebook" onclick="compartirFacebook()">
+        <i class="fab fa-facebook-f"></i> Compartir Facebook
+      </button>
+      <button class="instagram" onclick="compartirInstagram()">
+        <i class="fab fa-instagram"></i> Compartir Instagram
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function compartirFacebook() {
+      const url = window.location.href;
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
+    }
+
+    function compartirInstagram() {
+      alert("Instagram no permite compartir enlaces directamente. Copia el enlace manualmente.");
+    }
+  </script>
+</body>
+</html>
